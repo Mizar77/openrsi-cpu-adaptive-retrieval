@@ -22,4 +22,4 @@ docker build -t openrsi-cpu-judge:budget-v2 task-v2
 
 The host `bundle.py` reads the frozen split descriptions and public upstream data. Future full validation must use a new bundle/state directory. Do not run the full `validate_local.py` while restricting research to development-only data: that controller evaluates reserved panels.
 
-No task has been submitted, no artifact published and no external compute provisioned.
+This directory is the frozen scientific implementation being released for proposal review. Release status is tracked separately from the historical protocol snapshot. No external compute has been provisioned.
