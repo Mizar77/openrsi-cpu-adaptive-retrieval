@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-06",
+  "contributor": "Ting Xu",
+  "license": "MIT",
+  "scientific_protocol": "budget-v2",
+  "upstream_sha": "078b64e5e4f8990a880b24dbc1ea58f8fadfe84a",
+  "authority": "Contributor requested completion of outstanding preparation and proposal submission in the current session",
+  "changes_from_frozen_runtime": "Release NOTICE and root documentation/license only; core scientific runtime hashes preserved",
+  "reserved_evaluation_performed_for_release": false
+}

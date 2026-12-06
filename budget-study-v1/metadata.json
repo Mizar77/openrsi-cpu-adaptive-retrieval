@@ -1,0 +1,6 @@
+{
+  "protocol_sha256": "06f4f261c05f865fcc3ed82b44660131d5560ce675323847e870c2bd10b3687c",
+  "probe_sha256": "9d93196a6a516f145a3466190591f5b60d033a8871c4fa28642b189afff86325",
+  "image": "sha256:c3b66b919f7869ee07081ed7ef5b147f846a9e299e54d70e5d75b16f9da8381d",
+  "mounted_input": "projected Work data (fit/dev only); no reserved/Judge directory mounted"
+}

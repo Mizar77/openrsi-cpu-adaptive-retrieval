@@ -1,0 +1,30 @@
+[
+  {
+    "path": "__init__.py",
+    "installed_sha256": "3bb8de9982844c3e918b30f5843ab00a2827b531be5b90a9c696a741b7490479",
+    "upstream_snapshot_sha256": "b26defe26472644b92bf017b64a8b8ecc1a95132296be730f7f0347eb974bdcb",
+    "equal_bytes": false,
+    "equal_ignoring_trailing_newlines": true
+  },
+  {
+    "path": "scoring.py",
+    "installed_sha256": "ef9cdd4473a4223e5f25b03e6edbb16b668ce72d2aa0d4c995d9e9d2105ebd38",
+    "upstream_snapshot_sha256": "95ac7f0cd105d6877a29d34b94390f791083f822aa258d1dfda0b5480139a9d7",
+    "equal_bytes": false,
+    "equal_ignoring_trailing_newlines": true
+  },
+  {
+    "path": "tokenization.py",
+    "installed_sha256": "0589a439122edf65787765593e86ba0cc398199c2a43f0ac58c3b9213c089a26",
+    "upstream_snapshot_sha256": "14d9d4a24305a48296b7943f4409b0ac114b49d71e83b13924da969f6322b881",
+    "equal_bytes": false,
+    "equal_ignoring_trailing_newlines": true
+  },
+  {
+    "path": "stopwords.py",
+    "installed_sha256": "0d73f38d7bbf5db68e916c9d62728c82908efd2bd422f3c6868b99034abbb48e",
+    "upstream_snapshot_sha256": "c2b15e2c6cdca2ada92731e98ba3ab3e2fe255ad18067163cfc1576e886986f5",
+    "equal_bytes": false,
+    "equal_ignoring_trailing_newlines": true
+  }
+]

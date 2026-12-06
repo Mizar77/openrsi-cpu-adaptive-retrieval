@@ -1,0 +1,13 @@
+{
+  "schema_version": "review-draft-1",
+  "domains": {
+    "fiqa": {
+      "root": {"action": 0},
+      "actions": [{"ranker": "bm25", "feedback_documents": 0, "feedback_terms": 0, "feedback_weight": 0.0, "softmax_temperature": 1.0, "max_document_frequency_fraction": 0.2, "minimum_document_frequency": 2}]
+    },
+    "scidocs": {
+      "root": {"action": 0},
+      "actions": [{"ranker": "bm25", "feedback_documents": 0, "feedback_terms": 0, "feedback_weight": 0.0, "softmax_temperature": 1.0, "max_document_frequency_fraction": 0.2, "minimum_document_frequency": 2}]
+    }
+  }
+}

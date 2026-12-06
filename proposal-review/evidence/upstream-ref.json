@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/xhluca/bm25s",
+  "requested_ref": "0.2.14",
+  "resolved_commit": "078b64e5e4f8990a880b24dbc1ea58f8fadfe84a",
+  "commit_url": "https://github.com/xhluca/bm25s/commit/078b64e5e4f8990a880b24dbc1ea58f8fadfe84a",
+  "verified_on": "2026-12-03",
+  "method": "GitHub connector fetch_commit followed by file reads at resolved SHA",
+  "note": "Upstream version.py contains 0.0.1dev0; do not infer package identity from that file. Installed-package source parity is audited separately."
+}

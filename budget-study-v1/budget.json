@@ -1,0 +1,1740 @@
+{
+  "mode": "budget",
+  "round": 0,
+  "machine": {
+    "platform": "Linux",
+    "arch": "aarch64",
+    "python": "3.11.18",
+    "affinity": [
+      0
+    ],
+    "packages": {
+      "bm25s": "0.2.14",
+      "numpy": "2.0.2",
+      "scipy": "1.13.1",
+      "PyStemmer": "2.2.0.3"
+    }
+  },
+  "domains": {
+    "fiqa": {
+      "calibration": {
+        "median_pass_p95_ms": 0.7727627999999996,
+        "pass_p95_ms": [
+          0.7690535499999996,
+          0.7819294999999999,
+          0.7727627999999996,
+          0.7873065499999999,
+          0.7714714499999996
+        ],
+        "p50_ms": 0.491854,
+        "p99_ms": 0.84313542
+      },
+      "fit_queries": 200,
+      "dev_queries": 500,
+      "fit_nqc_median": 0.07806226776610038,
+      "results": [
+        {
+          "name": "prf_d20_t64_w0.6",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 20,
+                    "feedback_terms": 64,
+                    "feedback_weight": 0.6,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.2552382414995996,
+          "candidate": {
+            "median_pass_p95_ms": 3.3513231999999995,
+            "pass_p95_ms": [
+              3.3513231999999995,
+              3.3558392499999994,
+              3.3497829999999977
+            ],
+            "p50_ms": 2.7000415,
+            "p99_ms": 3.72367217
+          },
+          "before_ms": 0.7731035499999999,
+          "after_ms": 0.78205355,
+          "cost_ratio_frozen": 4.336807103033429,
+          "cost_ratio_local": 4.310019483191636,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": false,
+            "4": false,
+            "8": true
+          }
+        },
+        {
+          "name": "gate_short",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "feature": "query_terms",
+                  "threshold": 6.0,
+                  "left": {
+                    "action": 1
+                  },
+                  "right": {
+                    "action": 0
+                  }
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  },
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 3,
+                    "feedback_terms": 8,
+                    "feedback_weight": 0.2,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.2585155216427838,
+          "candidate": {
+            "median_pass_p95_ms": 1.9900288499999998,
+            "pass_p95_ms": [
+              1.98717915,
+              1.9900288499999998,
+              1.9937964499999998
+            ],
+            "p50_ms": 0.6869165,
+            "p99_ms": 2.13492708
+          },
+          "before_ms": 0.7880351,
+          "after_ms": 0.79099615,
+          "cost_ratio_frozen": 2.575213053733954,
+          "cost_ratio_local": 2.520573736552332,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": false,
+            "4": true,
+            "8": true
+          }
+        },
+        {
+          "name": "prf_d10_t32_w0.2",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 10,
+                    "feedback_terms": 32,
+                    "feedback_weight": 0.2,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.26311243211628915,
+          "candidate": {
+            "median_pass_p95_ms": 2.761764549999999,
+            "pass_p95_ms": [
+              2.7386077,
+              2.761764549999999,
+              2.79064555
+            ],
+            "p50_ms": 2.149375,
+            "p99_ms": 3.0897135799999997
+          },
+          "before_ms": 0.7835375,
+          "after_ms": 0.7824395499999998,
+          "cost_ratio_frozen": 3.573883926607234,
+          "cost_ratio_local": 3.527210349365681,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": false,
+            "4": true,
+            "8": true
+          }
+        },
+        {
+          "name": "prf_d3_t8_w0.4",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 3,
+                    "feedback_terms": 8,
+                    "feedback_weight": 0.4,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.2493584764465911,
+          "candidate": {
+            "median_pass_p95_ms": 2.3777747000000002,
+            "pass_p95_ms": [
+              2.4171375,
+              2.3777747000000002,
+              2.36112705
+            ],
+            "p50_ms": 1.921583,
+            "p99_ms": 2.606457
+          },
+          "before_ms": 0.7880229,
+          "after_ms": 0.7994937499999999,
+          "cost_ratio_frozen": 3.076978731377858,
+          "cost_ratio_local": 2.995668454087976,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": false,
+            "4": true,
+            "8": true
+          }
+        },
+        {
+          "name": "prf_d10_t16_w0.4",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 10,
+                    "feedback_terms": 16,
+                    "feedback_weight": 0.4,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.25710219888418384,
+          "candidate": {
+            "median_pass_p95_ms": 2.4354648999999995,
+            "pass_p95_ms": [
+              2.4354648999999995,
+              2.4175256,
+              2.4738785499999993
+            ],
+            "p50_ms": 1.8979375,
+            "p99_ms": 2.7421046700000002
+          },
+          "before_ms": 0.7862771,
+          "after_ms": 0.7786874999999999,
+          "cost_ratio_frozen": 3.151633204911003,
+          "cost_ratio_local": 3.1125222142490756,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": false,
+            "4": true,
+            "8": true
+          }
+        },
+        {
+          "name": "prf_d20_t64_w0.2",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 20,
+                    "feedback_terms": 64,
+                    "feedback_weight": 0.2,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.2601974109884802,
+          "candidate": {
+            "median_pass_p95_ms": 3.3462548,
+            "pass_p95_ms": [
+              3.3478999999999997,
+              3.3462548,
+              3.3366707999999994
+            ],
+            "p50_ms": 2.7257284999999998,
+            "p99_ms": 3.68611217
+          },
+          "before_ms": 0.8007975999999996,
+          "after_ms": 0.7892580499999999,
+          "cost_ratio_frozen": 4.330248298701751,
+          "cost_ratio_local": 4.209089065564971,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": false,
+            "4": false,
+            "8": true
+          }
+        },
+        {
+          "name": "prf_d3_t8_w0.2",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 3,
+                    "feedback_terms": 8,
+                    "feedback_weight": 0.2,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.2599936981641637,
+          "candidate": {
+            "median_pass_p95_ms": 2.4093190499999997,
+            "pass_p95_ms": [
+              2.4093190499999997,
+              2.3620976,
+              2.4247124999999996
+            ],
+            "p50_ms": 1.9339374999999999,
+            "p99_ms": 2.6999395
+          },
+          "before_ms": 0.7955955499999999,
+          "after_ms": 0.7889951999999999,
+          "cost_ratio_frozen": 3.1177989546080647,
+          "cost_ratio_local": 3.0409617765663413,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": false,
+            "4": true,
+            "8": true
+          }
+        },
+        {
+          "name": "gate_low_nqc",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "feature": "nqc",
+                  "threshold": 0.07806226776610038,
+                  "left": {
+                    "action": 1
+                  },
+                  "right": {
+                    "action": 0
+                  }
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  },
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 3,
+                    "feedback_terms": 8,
+                    "feedback_weight": 0.2,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.25761014757077816,
+          "candidate": {
+            "median_pass_p95_ms": 2.3120901999999997,
+            "pass_p95_ms": [
+              2.3382444,
+              2.3120901999999997,
+              2.2989374999999996
+            ],
+            "p50_ms": 0.7500625000000001,
+            "p99_ms": 2.62463292
+          },
+          "before_ms": 0.7952576999999998,
+          "after_ms": 0.79021425,
+          "cost_ratio_frozen": 2.9919791687695123,
+          "cost_ratio_local": 2.9166102851942273,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": false,
+            "4": true,
+            "8": true
+          }
+        },
+        {
+          "name": "gate_high_nqc",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "feature": "nqc",
+                  "threshold": 0.07806226776610038,
+                  "left": {
+                    "action": 0
+                  },
+                  "right": {
+                    "action": 1
+                  }
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  },
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 3,
+                    "feedback_terms": 8,
+                    "feedback_weight": 0.2,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.2615789697168069,
+          "candidate": {
+            "median_pass_p95_ms": 2.2672458499999997,
+            "pass_p95_ms": [
+              2.2672458499999997,
+              2.27343925,
+              2.263604449999999
+            ],
+            "p50_ms": 1.458312,
+            "p99_ms": 2.4355116700000004
+          },
+          "before_ms": 0.78423065,
+          "after_ms": 0.7971562499999999,
+          "cost_ratio_frozen": 2.933947972133235,
+          "cost_ratio_local": 2.8675102699994235,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": false,
+            "4": true,
+            "8": true
+          }
+        },
+        {
+          "name": "prf_d10_t16_w0.2",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 10,
+                    "feedback_terms": 16,
+                    "feedback_weight": 0.2,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.26000393516119313,
+          "candidate": {
+            "median_pass_p95_ms": 2.4658235499999996,
+            "pass_p95_ms": [
+              2.48456635,
+              2.4658235499999996,
+              2.4592544999999997
+            ],
+            "p50_ms": 1.884375,
+            "p99_ms": 2.7055625
+          },
+          "before_ms": 0.7888669999999997,
+          "after_ms": 0.7851312499999998,
+          "cost_ratio_frozen": 3.190919063391769,
+          "cost_ratio_local": 3.133206145736449,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": false,
+            "4": true,
+            "8": true
+          }
+        },
+        {
+          "name": "identity",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.2591954191234215,
+          "candidate": {
+            "median_pass_p95_ms": 0.7747169999999998,
+            "pass_p95_ms": [
+              0.7719208499999999,
+              0.7747169999999998,
+              0.77503545
+            ],
+            "p50_ms": 0.5226044999999999,
+            "p99_ms": 0.8593044999999999
+          },
+          "before_ms": 0.7957276999999999,
+          "after_ms": 0.7860732499999998,
+          "cost_ratio_frozen": 1.0025288484383568,
+          "cost_ratio_local": 0.9795561576093215,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": true,
+            "4": true,
+            "8": true
+          }
+        }
+      ]
+    },
+    "scidocs": {
+      "calibration": {
+        "median_pass_p95_ms": 0.39369794999999996,
+        "pass_p95_ms": [
+          0.4032878,
+          0.3945503499999999,
+          0.38760355,
+          0.39167319999999983,
+          0.39369794999999996
+        ],
+        "p50_ms": 0.2561875,
+        "p99_ms": 0.47206158
+      },
+      "fit_queries": 200,
+      "dev_queries": 300,
+      "fit_nqc_median": 0.09853050632941238,
+      "results": [
+        {
+          "name": "prf_d3_t8_w0.4",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 3,
+                    "feedback_terms": 8,
+                    "feedback_weight": 0.4,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.15292968330461576,
+          "candidate": {
+            "median_pass_p95_ms": 1.27669585,
+            "pass_p95_ms": [
+              1.29617355,
+              1.27669585,
+              1.2716402500000001
+            ],
+            "p50_ms": 1.0139375,
+            "p99_ms": 1.39978783
+          },
+          "before_ms": 0.39389549999999995,
+          "after_ms": 0.38957499999999984,
+          "cost_ratio_frozen": 3.2428308300817927,
+          "cost_ratio_local": 3.2591278494463687,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": false,
+            "4": true,
+            "8": true
+          }
+        },
+        {
+          "name": "gate_short",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "feature": "query_terms",
+                  "threshold": 6.0,
+                  "left": {
+                    "action": 1
+                  },
+                  "right": {
+                    "action": 0
+                  }
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  },
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 3,
+                    "feedback_terms": 8,
+                    "feedback_weight": 0.2,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.15284792846343415,
+          "candidate": {
+            "median_pass_p95_ms": 1.0623514500000002,
+            "pass_p95_ms": [
+              1.0853694,
+              1.0569542,
+              1.0623514500000002
+            ],
+            "p50_ms": 0.341479,
+            "p99_ms": 1.18944792
+          },
+          "before_ms": 0.39627049999999997,
+          "after_ms": 0.39085624999999985,
+          "cost_ratio_frozen": 2.698392130312084,
+          "cost_ratio_local": 2.699378677706692,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": false,
+            "4": true,
+            "8": true
+          }
+        },
+        {
+          "name": "prf_d10_t32_w0.2",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 10,
+                    "feedback_terms": 32,
+                    "feedback_weight": 0.2,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.15743450278725898,
+          "candidate": {
+            "median_pass_p95_ms": 1.4475829999999998,
+            "pass_p95_ms": [
+              1.44935835,
+              1.4475829999999998,
+              1.4347809500000002
+            ],
+            "p50_ms": 1.1181459999999999,
+            "p99_ms": 1.56263917
+          },
+          "before_ms": 0.3928,
+          "after_ms": 0.39402295,
+          "cost_ratio_frozen": 3.6768873193269105,
+          "cost_ratio_local": 3.6795692056218954,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": false,
+            "4": true,
+            "8": true
+          }
+        },
+        {
+          "name": "gate_low_nqc",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "feature": "nqc",
+                  "threshold": 0.09853050632941238,
+                  "left": {
+                    "action": 1
+                  },
+                  "right": {
+                    "action": 0
+                  }
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  },
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 3,
+                    "feedback_terms": 8,
+                    "feedback_weight": 0.2,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.15451084513991475,
+          "candidate": {
+            "median_pass_p95_ms": 1.2484545,
+            "pass_p95_ms": [
+              1.2480375000000004,
+              1.25614375,
+              1.2484545
+            ],
+            "p50_ms": 0.3639795,
+            "p99_ms": 1.4684549999999998
+          },
+          "before_ms": 0.39487435,
+          "after_ms": 0.41722709999999996,
+          "cost_ratio_frozen": 3.171097284098127,
+          "cost_ratio_local": 3.075792279285016,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": false,
+            "4": true,
+            "8": true
+          }
+        },
+        {
+          "name": "prf_d10_t16_w0.4",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 10,
+                    "feedback_terms": 16,
+                    "feedback_weight": 0.4,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.15798405903779303,
+          "candidate": {
+            "median_pass_p95_ms": 1.3117066,
+            "pass_p95_ms": [
+              1.3816937500000002,
+              1.3117066,
+              1.2920833000000003
+            ],
+            "p50_ms": 0.9941454999999999,
+            "p99_ms": 1.46564024
+          },
+          "before_ms": 0.39443329999999993,
+          "after_ms": 0.3901521,
+          "cost_ratio_frozen": 3.3317587759854987,
+          "cost_ratio_local": 3.3437434048989156,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": false,
+            "4": true,
+            "8": true
+          }
+        },
+        {
+          "name": "field1",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25f_title1",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.1483182599295582,
+          "candidate": {
+            "median_pass_p95_ms": 0.7524458000000002,
+            "pass_p95_ms": [
+              0.74913925,
+              0.7634652500000002,
+              0.7524458000000002
+            ],
+            "p50_ms": 0.4733125,
+            "p99_ms": 0.8888940799999999
+          },
+          "before_ms": 0.39384135,
+          "after_ms": 0.39304759999999994,
+          "cost_ratio_frozen": 1.911226106206548,
+          "cost_ratio_local": 1.912458378815785,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": true,
+            "4": true,
+            "8": true
+          }
+        },
+        {
+          "name": "prf_d20_t64_w0.6",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 20,
+                    "feedback_terms": 64,
+                    "feedback_weight": 0.6,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.15926249370063764,
+          "candidate": {
+            "median_pass_p95_ms": 1.7429521000000001,
+            "pass_p95_ms": [
+              1.7429521000000001,
+              1.7329473,
+              1.74505865
+            ],
+            "p50_ms": 1.4242295,
+            "p99_ms": 1.88004934
+          },
+          "before_ms": 0.38900864999999984,
+          "after_ms": 0.3997044499999998,
+          "cost_ratio_frozen": 4.427130240327643,
+          "cost_ratio_local": 4.420143114219951,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": false,
+            "4": false,
+            "8": true
+          }
+        },
+        {
+          "name": "prf_d20_t64_w0.2",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 20,
+                    "feedback_terms": 64,
+                    "feedback_weight": 0.2,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.15718140906254832,
+          "candidate": {
+            "median_pass_p95_ms": 1.7576444,
+            "pass_p95_ms": [
+              1.7576444,
+              1.7474166999999998,
+              1.8479399000000003
+            ],
+            "p50_ms": 1.437646,
+            "p99_ms": 1.96325833
+          },
+          "before_ms": 0.3958024,
+          "after_ms": 0.40153749999999994,
+          "cost_ratio_frozen": 4.464448951283592,
+          "cost_ratio_local": 4.40888476478957,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": false,
+            "4": false,
+            "8": true
+          }
+        },
+        {
+          "name": "field4",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25f_title4",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.15294092757838784,
+          "candidate": {
+            "median_pass_p95_ms": 0.7597250000000001,
+            "pass_p95_ms": [
+              0.78340035,
+              0.7597250000000001,
+              0.7535274000000001
+            ],
+            "p50_ms": 0.47860400000000003,
+            "p99_ms": 0.87886325
+          },
+          "before_ms": 0.39917949999999996,
+          "after_ms": 0.40660029999999997,
+          "cost_ratio_frozen": 1.929715407458942,
+          "cost_ratio_local": 1.8857688410490892,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": true,
+            "4": true,
+            "8": true
+          }
+        },
+        {
+          "name": "prf_d3_t8_w0.2",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 3,
+                    "feedback_terms": 8,
+                    "feedback_weight": 0.2,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.15917671715188186,
+          "candidate": {
+            "median_pass_p95_ms": 1.3754348,
+            "pass_p95_ms": [
+              1.36197565,
+              1.654714900000001,
+              1.3754348
+            ],
+            "p50_ms": 1.0606875,
+            "p99_ms": 2.919654999999997
+          },
+          "before_ms": 0.3880437499999999,
+          "after_ms": 0.39425,
+          "cost_ratio_frozen": 3.4936295705883156,
+          "cost_ratio_local": 3.5165258221385547,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": false,
+            "4": true,
+            "8": true
+          }
+        },
+        {
+          "name": "field2",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25f_title2",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.15097204532802658,
+          "candidate": {
+            "median_pass_p95_ms": 0.75518335,
+            "pass_p95_ms": [
+              0.7688336500000001,
+              0.75518335,
+              0.74558815
+            ],
+            "p50_ms": 0.467083,
+            "p99_ms": 0.89724191
+          },
+          "before_ms": 0.3958874999999999,
+          "after_ms": 0.3954809499999999,
+          "cost_ratio_frozen": 1.918179533319897,
+          "cost_ratio_local": 1.9085508138556537,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": true,
+            "4": true,
+            "8": true
+          }
+        },
+        {
+          "name": "field4_prf_d10_t16",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25f_title4",
+                    "feedback_documents": 10,
+                    "feedback_terms": 16,
+                    "feedback_weight": 0.2,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.15663179192094492,
+          "candidate": {
+            "median_pass_p95_ms": 1.69704345,
+            "pass_p95_ms": [
+              1.7075399,
+              1.6903423,
+              1.69704345
+            ],
+            "p50_ms": 1.2424374999999999,
+            "p99_ms": 1.86912108
+          },
+          "before_ms": 0.40619374999999996,
+          "after_ms": 0.3940788499999999,
+          "cost_ratio_frozen": 4.310521428927939,
+          "cost_ratio_local": 4.241649512537149,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": false,
+            "4": false,
+            "8": true
+          }
+        },
+        {
+          "name": "gate_high_nqc",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "feature": "nqc",
+                  "threshold": 0.09853050632941238,
+                  "left": {
+                    "action": 0
+                  },
+                  "right": {
+                    "action": 1
+                  }
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  },
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 3,
+                    "feedback_terms": 8,
+                    "feedback_weight": 0.2,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.15653361336921592,
+          "candidate": {
+            "median_pass_p95_ms": 1.2183666499999999,
+            "pass_p95_ms": [
+              1.2303899,
+              1.2129399,
+              1.2183666499999999
+            ],
+            "p50_ms": 0.8671035,
+            "p99_ms": 1.3271629200000001
+          },
+          "before_ms": 0.38918809999999987,
+          "after_ms": 0.3933874999999999,
+          "cost_ratio_frozen": 3.094673594312594,
+          "cost_ratio_local": 3.1137801689869553,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": false,
+            "4": true,
+            "8": true
+          }
+        },
+        {
+          "name": "prf_d10_t16_w0.2",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 10,
+                    "feedback_terms": 16,
+                    "feedback_weight": 0.2,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.15752130547876006,
+          "candidate": {
+            "median_pass_p95_ms": 1.3008097500000004,
+            "pass_p95_ms": [
+              1.30092465,
+              1.3008097500000004,
+              1.2962649
+            ],
+            "p50_ms": 0.973687,
+            "p99_ms": 1.45365316
+          },
+          "before_ms": 0.39265659999999997,
+          "after_ms": 0.4079565499999999,
+          "cost_ratio_frozen": 3.3040805775087234,
+          "cost_ratio_local": 3.2501273430927724,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": false,
+            "4": true,
+            "8": true
+          }
+        },
+        {
+          "name": "identity",
+          "policy": {
+            "schema_version": "review-draft-1",
+            "domains": {
+              "fiqa": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0.0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              },
+              "scidocs": {
+                "root": {
+                  "action": 0
+                },
+                "actions": [
+                  {
+                    "ranker": "bm25",
+                    "feedback_documents": 0,
+                    "feedback_terms": 0,
+                    "feedback_weight": 0,
+                    "softmax_temperature": 1.0,
+                    "max_document_frequency_fraction": 0.2,
+                    "minimum_document_frequency": 2
+                  }
+                ]
+              }
+            }
+          },
+          "ndcg10": 0.15186774135724884,
+          "candidate": {
+            "median_pass_p95_ms": 0.43775270000000016,
+            "pass_p95_ms": [
+              0.5939643,
+              0.43775270000000016,
+              0.42887565000000005
+            ],
+            "p50_ms": 0.28204149999999995,
+            "p99_ms": 0.7171993399999986
+          },
+          "before_ms": 0.3977771,
+          "after_ms": 0.40092079999999997,
+          "cost_ratio_frozen": 1.1118998714623742,
+          "cost_ratio_local": 1.0961743882058534,
+          "original_guard_passed": true,
+          "feasible": {
+            "2": true,
+            "4": true,
+            "8": true
+          }
+        }
+      ]
+    }
+  }
+}

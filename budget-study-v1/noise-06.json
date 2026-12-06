@@ -1,0 +1,178 @@
+{
+  "mode": "noise",
+  "round": 6,
+  "machine": {
+    "platform": "Linux",
+    "arch": "aarch64",
+    "python": "3.11.18",
+    "affinity": [
+      0
+    ],
+    "packages": {
+      "bm25s": "0.2.14",
+      "numpy": "2.0.2",
+      "scipy": "1.13.1",
+      "PyStemmer": "2.2.0.3"
+    }
+  },
+  "domains": {
+    "fiqa": {
+      "blocks": [
+        {
+          "median_pass_p95_ms": 0.8057690499999998,
+          "pass_p95_ms": [
+            0.83442115,
+            0.7953274,
+            0.7986729499999998,
+            0.80921635,
+            0.8057690499999998
+          ],
+          "p50_ms": 0.509417,
+          "p99_ms": 0.9013804200000001,
+          "cpu_seconds": 0.5389399150000003,
+          "wall_seconds": 0.5400543330000005,
+          "cgroup_delta": {
+            "usage_usec": 539090,
+            "user_usec": 539091,
+            "system_usec": 0,
+            "nice_usec": 0,
+            "nr_periods": 6,
+            "nr_throttled": 1,
+            "throttled_usec": 1078,
+            "nr_bursts": 0,
+            "burst_usec": 0
+          }
+        },
+        {
+          "median_pass_p95_ms": 0.8180336499999998,
+          "pass_p95_ms": [
+            0.8094316,
+            0.8180336499999998,
+            0.7984934499999998,
+            0.8388169999999998,
+            0.84385
+          ],
+          "p50_ms": 0.5133125000000001,
+          "p99_ms": 0.9145549999999999,
+          "cpu_seconds": 0.5439056639999995,
+          "wall_seconds": 0.5520868330000042,
+          "cgroup_delta": {
+            "usage_usec": 544072,
+            "user_usec": 542125,
+            "system_usec": 1947,
+            "nice_usec": 0,
+            "nr_periods": 5,
+            "nr_throttled": 2,
+            "throttled_usec": 3069,
+            "nr_bursts": 0,
+            "burst_usec": 0
+          }
+        },
+        {
+          "median_pass_p95_ms": 0.8244999999999999,
+          "pass_p95_ms": [
+            0.8231558999999998,
+            0.8244999999999999,
+            0.8149565499999999,
+            0.84198365,
+            0.8348291999999999
+          ],
+          "p50_ms": 0.515396,
+          "p99_ms": 0.89924133,
+          "cpu_seconds": 0.5476994130000001,
+          "wall_seconds": 0.5477439579999839,
+          "cgroup_delta": {
+            "usage_usec": 547769,
+            "user_usec": 547755,
+            "system_usec": 14,
+            "nice_usec": 0,
+            "nr_periods": 6,
+            "nr_throttled": 0,
+            "throttled_usec": 0,
+            "nr_bursts": 0,
+            "burst_usec": 0
+          }
+        }
+      ]
+    },
+    "scidocs": {
+      "blocks": [
+        {
+          "median_pass_p95_ms": 0.36991219999999997,
+          "pass_p95_ms": [
+            0.3922107499999999,
+            0.36991219999999997,
+            0.36768124999999996,
+            0.36987945,
+            0.3705226
+          ],
+          "p50_ms": 0.24577100000000002,
+          "p99_ms": 0.44414,
+          "cpu_seconds": 0.26280820800000004,
+          "wall_seconds": 0.26282925099999943,
+          "cgroup_delta": {
+            "usage_usec": 262956,
+            "user_usec": 262956,
+            "system_usec": 0,
+            "nice_usec": 0,
+            "nr_periods": 3,
+            "nr_throttled": 0,
+            "throttled_usec": 0,
+            "nr_bursts": 0,
+            "burst_usec": 0
+          }
+        },
+        {
+          "median_pass_p95_ms": 0.3691542,
+          "pass_p95_ms": [
+            0.37225179999999997,
+            0.37066904999999994,
+            0.3649038499999999,
+            0.3691542,
+            0.36666009999999993
+          ],
+          "p50_ms": 0.2440835,
+          "p99_ms": 0.43111191,
+          "cpu_seconds": 0.2576450819999998,
+          "wall_seconds": 0.2587653330000137,
+          "cgroup_delta": {
+            "usage_usec": 257740,
+            "user_usec": 257740,
+            "system_usec": 0,
+            "nice_usec": 0,
+            "nr_periods": 2,
+            "nr_throttled": 2,
+            "throttled_usec": 1082,
+            "nr_bursts": 0,
+            "burst_usec": 0
+          }
+        },
+        {
+          "median_pass_p95_ms": 0.3672228999999999,
+          "pass_p95_ms": [
+            0.36358684999999985,
+            0.3672228999999999,
+            0.37005835,
+            0.36299194999999995,
+            0.3693818999999998
+          ],
+          "p50_ms": 0.243604,
+          "p99_ms": 0.42300850999999995,
+          "cpu_seconds": 0.25796899900000003,
+          "wall_seconds": 0.25800133300000994,
+          "cgroup_delta": {
+            "usage_usec": 258048,
+            "user_usec": 258048,
+            "system_usec": 0,
+            "nice_usec": 0,
+            "nr_periods": 3,
+            "nr_throttled": 2,
+            "throttled_usec": 22,
+            "nr_bursts": 0,
+            "burst_usec": 0
+          }
+        }
+      ]
+    }
+  }
+}

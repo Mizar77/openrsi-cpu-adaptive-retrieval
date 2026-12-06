@@ -1,0 +1,450 @@
+{
+  "task-validation": {
+    "calibration": {
+      "status": "calibrated",
+      "machine": {
+        "platform": "Linux",
+        "arch": "aarch64",
+        "python": "3.11.18",
+        "affinity": [
+          0
+        ],
+        "packages": {
+          "bm25s": "0.2.14",
+          "numpy": "2.0.2",
+          "scipy": "1.13.1",
+          "PyStemmer": "2.2.0.3"
+        }
+      },
+      "domains": {
+        "fiqa": {
+          "reference_ms": 0.7814065499999999,
+          "budget_ms": 1.5628130999999998,
+          "pass_p95_ms": [
+            0.81566635,
+            0.77975655,
+            0.7814065499999999,
+            0.7897315999999996,
+            0.7743249999999996
+          ]
+        },
+        "scidocs": {
+          "reference_ms": 0.4312399,
+          "budget_ms": 0.8624798,
+          "pass_p95_ms": [
+            0.46829409999999977,
+            0.42391814999999994,
+            0.4511243499999999,
+            0.4312399,
+            0.4255792
+          ]
+        }
+      }
+    },
+    "evaluations": [
+      {
+        "fixture": "reference",
+        "result": {
+          "status": "unscored",
+          "reason": "infrastructure_unstable",
+          "score": null,
+          "domains": {}
+        }
+      },
+      {
+        "fixture": "heavy_feedback",
+        "result": {
+          "status": "unscored",
+          "reason": "infrastructure_unstable",
+          "score": null,
+          "domains": {}
+        }
+      },
+      {
+        "fixture": "invalid",
+        "result": {
+          "status": "unscored",
+          "reason": "candidate_invalid",
+          "score": null,
+          "domains": {}
+        }
+      },
+      {
+        "fixture": "reference",
+        "result": {
+          "status": "unscored",
+          "reason": "infrastructure_unstable",
+          "score": null,
+          "domains": {}
+        }
+      }
+    ],
+    "checks": {
+      "work_isolation": {
+        "role": "work",
+        "passed": [
+          "non-root",
+          "no capabilities",
+          "no Docker socket",
+          "network denied",
+          "engine read-only",
+          "no reserved files",
+          "no Judge code/state",
+          "allowlisted Work files",
+          "Work writable"
+        ],
+        "uid": 10001
+      },
+      "judge_isolation": {
+        "role": "judge",
+        "passed": [
+          "non-root",
+          "no capabilities",
+          "no Docker socket",
+          "network denied",
+          "engine read-only",
+          "reserved data Judge-only",
+          "no Work mount",
+          "assets and policy read-only"
+        ],
+        "uid": 10001
+      },
+      "linux_unit_tests": "7 passed",
+      "reference_quality_matches_history": false,
+      "invalid_policy_unscored": true,
+      "calibration_unchanged": true
+    },
+    "images": {
+      "work": "sha256:e5f914347d0221ba76b67d011110274d5b174e22da1b2a19df450b0e41521b4c",
+      "judge": "sha256:afb0b622810f8767694a1d64fd38a9374e0593a9d3eb03ac104f928bd6fe5b8f"
+    },
+    "runtime_arch": "arm64"
+  },
+  "task-validation-v2": {
+    "calibration": {
+      "status": "calibrated",
+      "machine": {
+        "platform": "Linux",
+        "arch": "aarch64",
+        "python": "3.11.18",
+        "affinity": [
+          0
+        ],
+        "packages": {
+          "bm25s": "0.2.14",
+          "numpy": "2.0.2",
+          "scipy": "1.13.1",
+          "PyStemmer": "2.2.0.3"
+        }
+      },
+      "domains": {
+        "fiqa": {
+          "reference_ms": 0.9564770499999998,
+          "budget_ms": 1.9129540999999997,
+          "pass_p95_ms": [
+            0.9654565499999997,
+            0.9561329999999997,
+            0.9548544999999999,
+            0.9564770499999998,
+            0.9701083499999998
+          ]
+        },
+        "scidocs": {
+          "reference_ms": 0.3643208499999999,
+          "budget_ms": 0.7286416999999998,
+          "pass_p95_ms": [
+            0.38317084999999995,
+            0.3643208499999999,
+            0.36301664999999994,
+            0.3603041999999999,
+            0.3690479
+          ]
+        }
+      }
+    },
+    "evaluations": [
+      {
+        "fixture": "reference",
+        "result": {
+          "status": "unscored",
+          "reason": "infrastructure_unstable",
+          "score": null,
+          "domains": {}
+        }
+      },
+      {
+        "fixture": "heavy_feedback",
+        "result": {
+          "status": "unscored",
+          "reason": "latency_budget",
+          "score": null,
+          "domains": {
+            "fiqa": {
+              "ndcg10": 0.2506,
+              "normalized_p95": 2.144
+            },
+            "scidocs": {
+              "ndcg10": 0.1748,
+              "normalized_p95": 2.743
+            }
+          }
+        }
+      },
+      {
+        "fixture": "invalid",
+        "result": {
+          "status": "unscored",
+          "reason": "candidate_invalid",
+          "score": null,
+          "domains": {}
+        }
+      },
+      {
+        "fixture": "reference",
+        "result": {
+          "status": "scored",
+          "reason": null,
+          "score": 20.889051,
+          "domains": {
+            "fiqa": {
+              "ndcg10": 0.2514,
+              "normalized_p95": 0.489
+            },
+            "scidocs": {
+              "ndcg10": 0.1664,
+              "normalized_p95": 0.569
+            }
+          }
+        }
+      }
+    ],
+    "checks": {
+      "work_isolation": {
+        "role": "work",
+        "passed": [
+          "non-root",
+          "no capabilities",
+          "no Docker socket",
+          "network denied",
+          "engine read-only",
+          "no reserved files",
+          "no Judge code/state",
+          "allowlisted Work files",
+          "Work writable"
+        ],
+        "uid": 10001
+      },
+      "judge_isolation": {
+        "role": "judge",
+        "passed": [
+          "non-root",
+          "no capabilities",
+          "no Docker socket",
+          "network denied",
+          "engine read-only",
+          "reserved data Judge-only",
+          "no Work mount",
+          "assets and policy read-only"
+        ],
+        "uid": 10001
+      },
+      "linux_unit_tests": "7 passed",
+      "reference_quality_matches_history": false,
+      "invalid_policy_unscored": true,
+      "calibration_unchanged": true
+    },
+    "images": {
+      "work": "sha256:e5f914347d0221ba76b67d011110274d5b174e22da1b2a19df450b0e41521b4c",
+      "judge": "sha256:c3b66b919f7869ee07081ed7ef5b147f846a9e299e54d70e5d75b16f9da8381d"
+    },
+    "runtime_arch": "arm64"
+  },
+  "task-validation-v3": {
+    "calibration": {
+      "status": "calibrated",
+      "machine": {
+        "platform": "Linux",
+        "arch": "aarch64",
+        "python": "3.11.18",
+        "affinity": [
+          0
+        ],
+        "packages": {
+          "bm25s": "0.2.14",
+          "numpy": "2.0.2",
+          "scipy": "1.13.1",
+          "PyStemmer": "2.2.0.3"
+        }
+      },
+      "domains": {
+        "fiqa": {
+          "reference_ms": 0.7985687499999999,
+          "budget_ms": 1.5971374999999999,
+          "pass_p95_ms": [
+            0.7952055999999997,
+            0.8101437499999999,
+            0.7985687499999999,
+            0.79737885,
+            0.8075169499999999
+          ]
+        },
+        "scidocs": {
+          "reference_ms": 0.40146219999999994,
+          "budget_ms": 0.8029243999999999,
+          "pass_p95_ms": [
+            0.4133455,
+            0.39387674999999983,
+            0.40146219999999994,
+            0.3954292,
+            0.4023148999999999
+          ]
+        }
+      }
+    },
+    "evaluations": [
+      {
+        "fixture": "reference",
+        "result": {
+          "status": "scored",
+          "reason": null,
+          "score": 20.889051,
+          "domains": {
+            "fiqa": {
+              "ndcg10": 0.2514,
+              "normalized_p95": 0.476
+            },
+            "scidocs": {
+              "ndcg10": 0.1664,
+              "normalized_p95": 0.497
+            }
+          }
+        }
+      },
+      {
+        "fixture": "heavy_feedback",
+        "result": {
+          "status": "unscored",
+          "reason": "infrastructure_unstable",
+          "score": null,
+          "domains": {}
+        }
+      },
+      {
+        "fixture": "invalid",
+        "result": {
+          "status": "unscored",
+          "reason": "candidate_invalid",
+          "score": null,
+          "domains": {}
+        }
+      },
+      {
+        "fixture": "reference",
+        "result": {
+          "status": "unscored",
+          "reason": "infrastructure_unstable",
+          "score": null,
+          "domains": {}
+        }
+      }
+    ],
+    "checks": {
+      "work_isolation": {
+        "role": "work",
+        "passed": [
+          "non-root",
+          "no capabilities",
+          "no Docker socket",
+          "network denied",
+          "engine read-only",
+          "no reserved files",
+          "no Judge code/state",
+          "allowlisted Work files",
+          "citation metadata removed",
+          "Work writable"
+        ],
+        "uid": 10001
+      },
+      "judge_isolation": {
+        "role": "judge",
+        "passed": [
+          "non-root",
+          "no capabilities",
+          "no Docker socket",
+          "network denied",
+          "engine read-only",
+          "reserved data Judge-only",
+          "no Work mount",
+          "assets and policy read-only"
+        ],
+        "uid": 10001
+      },
+      "linux_unit_tests": "7 passed",
+      "all_reference_rounds_healthy": false,
+      "healthy_reference_quality_matches_history": true,
+      "invalid_policy_unscored": true,
+      "calibration_unchanged": true
+    },
+    "images": {
+      "work": "sha256:e5f914347d0221ba76b67d011110274d5b174e22da1b2a19df450b0e41521b4c",
+      "judge": "sha256:c3b66b919f7869ee07081ed7ef5b147f846a9e299e54d70e5d75b16f9da8381d"
+    },
+    "runtime_arch": "arm64"
+  },
+  "negative_integration": {
+    "work_resources": {
+      "role": "work",
+      "passed": [
+        "non-root",
+        "no capabilities",
+        "no Docker socket",
+        "network denied",
+        "engine read-only",
+        "CPU quota enforced",
+        "RAM limit enforced",
+        "no GPU devices",
+        "no reserved files",
+        "no Judge code/state",
+        "allowlisted Work files",
+        "citation metadata removed",
+        "Work writable"
+      ],
+      "uid": 10001,
+      "cpu_max": [
+        400000,
+        100000
+      ],
+      "memory_max": 8589934592
+    },
+    "judge_resources": {
+      "role": "judge",
+      "passed": [
+        "non-root",
+        "no capabilities",
+        "no Docker socket",
+        "network denied",
+        "engine read-only",
+        "CPU quota enforced",
+        "RAM limit enforced",
+        "no GPU devices",
+        "reserved data Judge-only",
+        "no Work mount",
+        "assets and policy read-only"
+      ],
+      "uid": 10001,
+      "cpu_max": [
+        100000,
+        100000
+      ],
+      "memory_max": 4294967296
+    },
+    "frozen_calibration_overwrite_refused": true,
+    "evaluation_cap_enforced": {
+      "status": "unscored",
+      "reason": "evaluation_limit",
+      "score": null,
+      "domains": {}
+    },
+    "tampered_authority_refused": true
+  }
+}

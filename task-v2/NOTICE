@@ -1,0 +1,15 @@
+CPU-Budgeted Adaptive Lexical Retrieval task overlay
+Copyright (c) 2026 Ting Xu. New task code is released under the MIT license
+in the repository root LICENSE.
+
+This overlay uses BM25S by Xing Han Lu, pinned at
+078b64e5e4f8990a880b24dbc1ea58f8fadfe84a (tag 0.2.14):
+https://github.com/xhluca/bm25s
+BM25S is MIT-licensed. Its original copyright/license is preserved at
+proposal-review/evidence/upstream/LICENSE. No BM25S authorship is claimed.
+
+BEIR FiQA and SciDocs are independent datasets. Their attribution and data
+licenses remain applicable (upstream dataset cards list CC BY-SA 4.0).
+The code MIT license does not replace or relicense those datasets.
+No raw corpus, query text, or qrels is redistributed in this source release.
+Split files and research summaries are reviewer assets, not Work payloads.

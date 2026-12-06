@@ -1,0 +1,295 @@
+{
+  "version": "budget-v2",
+  "status": "development-selected budget and guard; not submitted; no reserved re-evaluation under v2",
+  "task": "CPU-Budgeted Adaptive Lexical Retrieval",
+  "contributor": {
+    "professional_name": "Ting Xu",
+    "publication_email": "xut0092@gmail.com",
+    "name_and_email_contributor_supplied": true,
+    "homepage": "https://mizar77.github.io/",
+    "homepage_confirmed_by_contributor": true,
+    "bm25s_use_confirmed_by_contributor": true,
+    "route": "domain-expertise route; not a BM25S authorship claim",
+    "organizer_expertise_acceptance_verified": false
+  },
+  "source": {
+    "repository": "https://github.com/xhluca/bm25s",
+    "requested_ref": "0.2.14",
+    "commit": "078b64e5e4f8990a880b24dbc1ea58f8fadfe84a"
+  },
+  "domains": [
+    "fiqa",
+    "scidocs"
+  ],
+  "reference": {
+    "name": "fixed-engine identity BM25 policy",
+    "k1": 1.5,
+    "b": 0.75,
+    "document_text": "title + space + body",
+    "tokenizer": "bm25s English stopwords, lower=True, Snowball English stemming",
+    "formula": "Lucene BM25; no multiplicative k1+1 factor",
+    "feedback_documents": 0,
+    "note": "Both candidate and reference execute the same evaluator-owned first-pass and feature pipeline. This is not a latency claim about unmodified native BM25S.",
+    "role": "timing calibration control only; quality starting baseline is separate"
+  },
+  "research": {
+    "allowed_in_work": [
+      "CPU learning from fit/dev labels",
+      "policy structure search",
+      "feedback parameter search",
+      "training objectives and validation procedures",
+      "analysis using full public corpus"
+    ],
+    "final_artifact": "policy.json",
+    "max_artifact_bytes": 65536,
+    "max_internal_tree_nodes_per_domain": 31,
+    "max_tree_depth": 5,
+    "max_actions_per_domain": 16,
+    "tree_threshold_range": [
+      -1000000000.0,
+      1000000000.0
+    ],
+    "tree_branch_rule": "feature <= threshold goes left, otherwise right; leaf contains action index only",
+    "features": [
+      "query_terms",
+      "unique_terms",
+      "oov_fraction",
+      "idf_mean",
+      "idf_max",
+      "idf_std",
+      "posting_fraction",
+      "score_top",
+      "relative_gap",
+      "nqc",
+      "top_score_mean",
+      "score_entropy"
+    ],
+    "action_ranges": {
+      "ranker": [
+        "bm25",
+        "bm25f_title1",
+        "bm25f_title2",
+        "bm25f_title4"
+      ],
+      "feedback_documents_integer": [
+        0,
+        20
+      ],
+      "feedback_terms_integer": [
+        0,
+        64
+      ],
+      "feedback_weight": [
+        0.0,
+        0.6
+      ],
+      "softmax_temperature": [
+        0.5,
+        2.0
+      ],
+      "max_document_frequency_fraction": [
+        0.05,
+        0.5
+      ],
+      "minimum_document_frequency_integer": [
+        1,
+        5
+      ]
+    },
+    "fiqa_rankers": [
+      "bm25"
+    ],
+    "fixed": [
+      "corpus",
+      "tokenization",
+      "term statistics",
+      "ranker formula and parameters",
+      "feedback probability formula",
+      "feature definitions",
+      "evaluation data",
+      "quality metric",
+      "timing implementation"
+    ],
+    "not_allowed": [
+      "arbitrary candidate code in Judge",
+      "query/document-ID lookup tables",
+      "query text constants",
+      "cached query rankings",
+      "external models or services",
+      "new training data",
+      "candidate-controlled scoring or timers",
+      "cross-query mutable state"
+    ]
+  },
+  "evaluation": {
+    "mode": "direct evaluation of inert JSON; no Judge-side fitting",
+    "score_if_valid": "100 * (mean_ndcg10_fiqa + mean_ndcg10_scidocs) / 2",
+    "score_range": [
+      0.0,
+      100.0
+    ],
+    "domain_weight": {
+      "fiqa": 0.5,
+      "scidocs": 0.5
+    },
+    "self_retrieval": "exclude the query's source document from ranking and ideal relevance set",
+    "top_k": 10,
+    "ties": "score descending, then fixed corpus position ascending",
+    "unjudged_documents": "relevance zero",
+    "candidate_invalid_score": null,
+    "budget_violation_score": null,
+    "infrastructure_failure_score": null,
+    "feedback": [
+      "score or unscored status",
+      "per-domain nDCG rounded to 4 decimals",
+      "per-domain normalized p95 rounded to 3 decimals",
+      "bounded failure category"
+    ],
+    "max_candidate_evaluations": 20,
+    "invalid_candidate_attempts_consume_evaluation": true,
+    "automatic_retry_only_for_infrastructure": 1
+  },
+  "latency": {
+    "clock": "evaluator-owned monotonic wall clock",
+    "includes": [
+      "query tokenization",
+      "mandatory first-pass scoring and features",
+      "policy interpretation",
+      "any alternate field-ranker pass",
+      "feedback extraction",
+      "second retrieval",
+      "top10 ranking"
+    ],
+    "excludes": [
+      "process startup",
+      "index loading",
+      "public corpus preprocessing",
+      "Work learning",
+      "relevance scoring",
+      "network"
+    ],
+    "calibration_queries_per_domain": 200,
+    "calibration_source": "first 200 fit IDs in frozen ordering; labels unused",
+    "calibration_warmup_queries": 20,
+    "calibration_passes": 5,
+    "calibration_statistic": "median of the five per-pass reference p95 values",
+    "budget_multiplier": 4.0,
+    "absolute_floor_ms": null,
+    "freeze": "calibrate once on the Judge worker before candidate evaluation, then freeze budgets for that research trajectory",
+    "evaluation_passes": 3,
+    "candidate_latency_statistic": "median of three per-pass candidate p95 values",
+    "pass_condition": "candidate statistic <= frozen budget in each domain independently",
+    "warmup": "20 fit queries, no evaluated-query result cache",
+    "health_control": "reference on calibration queries before and after each candidate round",
+    "unhealthy_round": "infrastructure-unscored; one full retry of identical artifact; never pick best timing",
+    "latency_violation_is_not_a_retry_reason": true,
+    "note": "A p95 constraint permits a tail of slower requests; this is not a hard deadline on every query. No old pilot millisecond cap carries over.",
+    "health_rule": "abs(observed-reference) <= 0.15*reference + min(0.10ms, 0.10*frozen_budget)",
+    "health_relative_tolerance": 0.15,
+    "health_absolute_margin_ms": 0.1,
+    "health_absolute_margin_budget_fraction_cap": 0.1,
+    "resident_assets": "both domain engines loaded before calibration and evaluation",
+    "cyclic_gc": "collect before measurement; disabled equally during timed passes"
+  },
+  "resources": {
+    "physical_nodes": 1,
+    "recommended_host": {
+      "os": "Linux",
+      "architecture": "x86-64",
+      "cpu_cores_min": 4,
+      "ram_gib_min": 16,
+      "free_disk_gib_min": 20,
+      "gpus": 0,
+      "python_target": "3.11; dependency/container validation pending",
+      "actual_machine_confirmed": false
+    },
+    "work": {
+      "cpu_cores": 4,
+      "ram_gib": 8,
+      "gpus": 0
+    },
+    "judge": {
+      "cpu_cores": 1,
+      "ram_gib": 4,
+      "gpus": 0,
+      "numerical_threads": 1
+    },
+    "fixed_runtime_assets_max_gib": 2,
+    "candidate_extra_index_allowed": false,
+    "candidate_runtime_external_files_allowed": false,
+    "candidate_fit_wall_minutes_estimate": 30,
+    "candidate_judge_wall_minutes_estimate": 10,
+    "round_overhead_minutes_estimate": 5,
+    "research_budget_hours": 24,
+    "extension_hours": 48,
+    "capacity_48_hours_before_margin": 64,
+    "note": "These are proposed allowances and planning estimates, not verified limits; first corpus preparation is separate."
+  },
+  "isolation": {
+    "work": [
+      "full public corpus",
+      "fit queries and qrels",
+      "dev queries and qrels",
+      "fixed engine mirror",
+      "policy schema",
+      "reference policy"
+    ],
+    "judge_only_injection": [
+      "reserved query panel",
+      "reserved qrels",
+      "relevance scorer",
+      "timing driver",
+      "frozen calibration and workload manifests"
+    ],
+    "candidate_execution_in_judge": "none; evaluator parses a whitelisted JSON schema, never imports candidate Python/pickle or evaluates strings",
+    "work_artifacts_treated_as_untrusted": true,
+    "network_during_research": false,
+    "external_services": false,
+    "additional_data": false,
+    "runtime_query_exposure": "trusted engine sees current text; inert policy receives only fixed numeric features",
+    "historical_eval_data_status": "public and already used by authoring pilots; never described as pristine or secret",
+    "residual_risks": [
+      "public benchmark prior exposure",
+      "adaptive overfitting to aggregate feedback",
+      "query/subject dependence",
+      "Work/Harness isolation not yet validated"
+    ],
+    "work_preview_is_not_an_isolated_harbor_task": true,
+    "corpus_projection": "only _id/title/text; no metadata"
+  },
+  "quality_baseline": {
+    "policy_file": "quality-baseline-policy.json",
+    "selection": "best feasible static menu policy per domain from development only",
+    "domains": {
+      "fiqa": {
+        "policy_name": "prf_d10_t32_w0.2",
+        "development_ndcg10": 0.26311243211628915,
+        "cost_ratio_frozen": 3.573883926607234,
+        "reserved_performance_measured": false
+      },
+      "scidocs": {
+        "policy_name": "prf_d3_t8_w0.2",
+        "development_ndcg10": 0.15917671715188186,
+        "cost_ratio_frozen": 3.4936295705883156,
+        "reserved_performance_measured": false
+      }
+    }
+  },
+  "protocol_evidence": {
+    "study": "budget-study-v1",
+    "noise_selection_rounds": [
+      1,
+      8
+    ],
+    "noise_validation_rounds": [
+      9,
+      12
+    ],
+    "development_queries": {
+      "fiqa": 500,
+      "scidocs": 300
+    },
+    "reserved_evaluation_performed": false,
+    "limitation": "Short native ARM Docker study; no long-run/cross-machine reliability claim"
+  }
+}

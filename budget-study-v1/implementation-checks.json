@@ -1,0 +1,18 @@
+{
+  "replay": {
+    "fiqa": {
+      "selection_passed": 23,
+      "selection_total": 24,
+      "validation_passed": 12,
+      "validation_total": 12
+    },
+    "scidocs": {
+      "selection_passed": 24,
+      "selection_total": 24,
+      "validation_passed": 12,
+      "validation_total": 12
+    }
+  },
+  "unit_tests": "7 passed on macOS Python3.12 and Linux ARM Python3.11.18",
+  "new_reserved_evaluation": false
+}

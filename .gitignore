@@ -1,0 +1,8 @@
+data/
+*.zip
+.venv/
+__pycache__/
+*.pyc
+bundle*/
+state/
+audit/

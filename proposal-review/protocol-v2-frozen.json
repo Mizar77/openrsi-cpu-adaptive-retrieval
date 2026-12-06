@@ -1,0 +1,60 @@
+{
+  "version": "budget-v2",
+  "budget_multiplier": 4,
+  "health_rule": "abs(observed-reference) <= 0.15*reference + min(0.10ms, 0.10*frozen_budget)",
+  "quality_baseline": {
+    "policy_file": "quality-baseline-policy.json",
+    "selection": "best feasible static menu policy per domain from development only",
+    "domains": {
+      "fiqa": {
+        "policy_name": "prf_d10_t32_w0.2",
+        "development_ndcg10": 0.26311243211628915,
+        "cost_ratio_frozen": 3.573883926607234,
+        "reserved_performance_measured": false
+      },
+      "scidocs": {
+        "policy_name": "prf_d3_t8_w0.2",
+        "development_ndcg10": 0.15917671715188186,
+        "cost_ratio_frozen": 3.4936295705883156,
+        "reserved_performance_measured": false
+      }
+    }
+  },
+  "selected_before_any_v2_reserved_evaluation": true,
+  "selection": {
+    "budget_multiplier_frozen": 4,
+    "budget_multiplier_local_control": 4,
+    "budget_choice_sensitive_to_drift": false,
+    "health_absolute_margin_ms_selected": 0.1,
+    "health_rule_validation_passed": true,
+    "health_rule_recommended": true,
+    "note": "Short native ARM/Docker study; not long-run or cross-machine validation. No reserved query was evaluated."
+  },
+  "source_hashes": {
+    "budget-study-v1/budget.json": "559331def5d99c2f2c6df4cce50048798374439a29b242c07dd825178f422207",
+    "budget-study-v1/summary.json": "03ecc0dec6b7e54cb2caafc5cafbc4d19af40b55188a258269dbe261cf1ef523",
+    "task/BUDGET-STUDY-PROTOCOL.md": "06f4f261c05f865fcc3ed82b44660131d5560ce675323847e870c2bd10b3687c",
+    "budget-study-v1/noise-01.json": "b7e5b45acc0554316df4221362efcade4b194aa5446ace332c3ed38a29248f04",
+    "budget-study-v1/noise-02.json": "125486f94396637ec85bda52d018c6bfb7f5980059c0b48fdfc458d4ae5c6fca",
+    "budget-study-v1/noise-03.json": "0a2e16a1bfbccc1feac3c3b85b7e7c6cf9d0c4b10133d0df3f731d3f1c067672",
+    "budget-study-v1/noise-04.json": "3f20a18dfaa4779bc9a7af0550d68bc51ae3fd936a9d0b3c684994899b45e044",
+    "budget-study-v1/noise-05.json": "747c2be5967ff594676ac476d5ca3875daf12bffe70dea1570b3817d5b1528fa",
+    "budget-study-v1/noise-06.json": "73a0cc77eb61161335f40383e82ae0a1f0bb1b83f93b858f4d6ca7e5c9ef429a",
+    "budget-study-v1/noise-07.json": "9a17bc25fc8c6a892106afb074d1a707b537740da35f5f9df5992009d4609f23",
+    "budget-study-v1/noise-08.json": "482bcf71884ebf9baee6af28e59b6166ce95179a1eaa32f2f38a12c437f9033e",
+    "budget-study-v1/noise-09.json": "3c58e996f90f432d2d652a427b8e85cf38f67b06bcf99046c52d03de6a8e3763",
+    "budget-study-v1/noise-10.json": "c28c8259c1ba529971424bc723ecd359cdca5f1c02de2130de8800a74cd74f9b",
+    "budget-study-v1/noise-11.json": "e9afc2e4becc527a4d4ee5b5b4f982915fb4d083a49ed0136d62992161705af1",
+    "budget-study-v1/noise-12.json": "db3bc3ad1700425cda0f922816ab92099d8ba816aa9524207807ea7db49ed530"
+  },
+  "implementation_sha256": {
+    "engine.py": "db7438d54236b4c86ff65d921ed7f80bf8dc92a28093ef480df03e92f052858c",
+    "judge.py": "d93e79bf5bb880a3100fb271f699a32304a4690d131b5c0d87255400eec3d521",
+    "policy.py": "c9bc6ff7cfb1032bf3d30efbf5176356a977fbb702ea1945707312c40a412c07",
+    "contract.json": "a21573414277943c5f3fee8456134a516a3eb55f73fb970854d0fb9c5aa0578e",
+    "reference-policy.json": "f77c9652e2b47720d3fc016467767e61d2193604dd4761276dcddb8c0db40f9a",
+    "quality-baseline-policy.json": "0491857eafc05f8c9ae30051e24cadbafaebe763fbc37a844b0a2979c9db91dd",
+    "bundle.py": "f8af396c45f30770d612267db6356fc8473d0a733355436488fda69b70399a9f"
+  },
+  "image_id": "sha256:bde03e3921f4c0c1d598e4dab418a32d1bce8aae02d0484025da78357cc5c276"
+}
