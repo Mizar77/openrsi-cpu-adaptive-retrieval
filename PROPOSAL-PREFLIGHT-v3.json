@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-07",
+  "authorized_change": "Contributor explicitly requested protocol route 2, verification first, then update existing Discussion and restart building",
+  "discussion": "https://github.com/OpenRSI-Foundation/OpenRSI-Index/discussions/442",
+  "new_proposal_file": "proposal-harness-native-v3.md",
+  "proposal_sha256": "c06ed27c2a7dd6b0a15758e170c8b83633e11cd62b2ae5d7104457344bc8453f",
+  "overlay_source_revision": "b2b1e259b5636e65a2d36232a16e936bbb450c78",
+  "harness_tested_commit": "7a305eb4df0f2a734f64cb113fcb5e3d98a55dea",
+  "harness_latest_head_checked": "1223c5f3542bc56bf853547a026d1b85e56bcb42",
+  "entire_harness_tree_identical": "9ff80a4d60149e85fefd737fdb9b41fbdb2476ca",
+  "real_fresh_judges": 20,
+  "native_allocated_rounds": 20,
+  "next_round_rejected": true,
+  "same_calibration_hash_all_rounds": true,
+  "two_full_development_rankings_identical": true,
+  "native_submission_tests_passed": 51,
+  "runtime_tests_passed": 9,
+  "fixture_only_synthetic_infrastructure_case": 4,
+  "reserved_evaluation_performed": false,
+  "old_protocol_sources_results_unchanged": true,
+  "required_future_harness_capability": null,
+  "limits": [
+    "Not a complete LLM-agent trajectory",
+    "No production firewall or x86 deployment validation",
+    "No 24h drift or reserved baseline score"
+  ],
+  "official_review_result_for_revision": null
+}
