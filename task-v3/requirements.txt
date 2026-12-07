@@ -1,0 +1,4 @@
+bm25s==0.2.14
+numpy==2.0.2
+scipy==1.13.1
+PyStemmer==2.2.0.3

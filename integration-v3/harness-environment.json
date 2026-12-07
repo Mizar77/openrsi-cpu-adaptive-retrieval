@@ -1,0 +1,13 @@
+{
+  "python": "3.12.13",
+  "platform": "Darwin",
+  "arch": "arm64",
+  "packages": {
+    "rsi-harness": "0.1.0",
+    "harbor": "0.21.0",
+    "docker": "7.2.0",
+    "pydantic": "2.14.4",
+    "pytest": "9.2.0"
+  },
+  "harness_commit": "7a305eb4df0f2a734f64cb113fcb5e3d98a55dea"
+}

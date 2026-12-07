@@ -1,0 +1,23 @@
+# Native Harness declaration; complete generated task still needs environment/tests.
+schema_version = "1.4"
+[task]
+name = "rsi/cpu-budgeted-adaptive-lexical-retrieval"
+[environment]
+os = "linux"
+workdir = "/workspace"
+gpus = 0
+cpus = 4
+memory_mb = 8192
+network_mode = "no-network"
+[agent]
+timeout_sec = 86400
+[verifier]
+timeout_sec = 600
+network_mode = "no-network"
+[verifier.env]
+PYTHONHASHSEED = "0"
+OPENRSI_FROZEN_CALIBRATION_JSON = "${OPENRSI_FROZEN_CALIBRATION_JSON}"
+[metadata.rsi_harness.verifier]
+visibility = "hidden"
+clean_image = true
+max_submissions = 20

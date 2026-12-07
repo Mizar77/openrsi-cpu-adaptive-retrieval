@@ -1,0 +1,15 @@
+{
+  "passed": 9,
+  "environment": "local Python 3.12.13 in .judge-venv",
+  "covers": [
+    "BM25 parity",
+    "ranking and source-document exclusion",
+    "field formula",
+    "deterministic feedback",
+    "nDCG calculation",
+    "policy input boundary",
+    "health and feedback",
+    "frozen calibration schema",
+    "unscored outcomes have no numeric reward"
+  ]
+}

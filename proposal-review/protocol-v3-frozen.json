@@ -1,0 +1,40 @@
+{
+  "version": "harness-native-v3",
+  "date": "2026-12-07",
+  "supersedes": "budget-v2; old sources, proposal and results retained",
+  "source_harness_commit": "7a305eb4df0f2a734f64cb113fcb5e3d98a55dea",
+  "changes": [
+    "verifier-only immutable calibration JSON injection",
+    "native 20 allocated-round accounting without task-specific refunds",
+    "PYTHONHASHSEED=0 before interpreter startup",
+    "common 4CPU/8GiB container envelope; calibrated Judge process pinned to one CPU with 4GiB RLIMIT_AS"
+  ],
+  "unchanged": [
+    "retrieval formulas and inert JSON schema",
+    "existing static quality baseline artifact",
+    "full workload split and score formula",
+    "4x multiplier and bounded health guard",
+    "offline CPU-only research boundary"
+  ],
+  "validation": "integration-v3/RESULT.json",
+  "reserved_evaluation_performed": false,
+  "implementation_sha256": {
+    "task-v3/bundle.py": "7be9b37474d6ed938283b8a8a7bbb9d7679a53c21720fb8253b848da9042769e",
+    "task-v3/test_task.py": "98ad5895af188a3f8dc770295e4dc6872282965d9fcbf6718a9eda7f126cae98",
+    "task-v3/requirements.txt": "19374bda061f4665b90ee301757cd44bf67f23604af926d65b8b93718a5d9807",
+    "task-v3/harness-task.example.toml": "9ceb4149bd21c53ab3d2a9584fcd6632806b2c4b574cceb9dc7948b63b18b791",
+    "task-v3/operator_launch.py": "bf2e9c2045739bfeed426000a70f313900c562cf662a7032d297c9a5c9db33f6",
+    "task-v3/Dockerfile": "c4be5b99c2f30860c0c4a4b49f063779ee259f46b7929a39d47e7ab18a97217a",
+    "task-v3/policy.py": "c9bc6ff7cfb1032bf3d30efbf5176356a977fbb702ea1945707312c40a412c07",
+    "task-v3/NOTICE": "3eb4b53eb9a0623e712b7566af423c6d6053d31c92256cc48bcc4f24276a10d2",
+    "task-v3/quality-baseline-policy.json": "0491857eafc05f8c9ae30051e24cadbafaebe763fbc37a844b0a2979c9db91dd",
+    "task-v3/README.md": "414708ed93492ee65d01397ba2ef91fb24fc66454bb35b7125cbf7bcaa8baa4a",
+    "task-v3/engine.py": "db7438d54236b4c86ff65d921ed7f80bf8dc92a28093ef480df03e92f052858c",
+    "task-v3/reference-policy.json": "f77c9652e2b47720d3fc016467767e61d2193604dd4761276dcddb8c0db40f9a",
+    "task-v3/judge.py": "7afc6e63c8b0350d1bcfa21d9a4439b3d171db4a80ad62caae40f36e41359844",
+    "task-v3/verifier.py": "52fdf9f9e6d2fb143093e5673050be84d91e4789aaccf0551169ad5b908ff52f",
+    "task-v3/contract.json": "47f61098e9102ff6d595ea6dd26a8736a7c0a8b0c5deffe6f82d2c079a128d2e",
+    "task-v3/splits/scidocs.json": "edd72600ad5e235e42458bf8c8587cbc08cf0bbc45990d4549614a200d796dbd",
+    "task-v3/splits/fiqa.json": "ec18d857df69873287be430a4d3e155150c53d00557cfeb463eefbda93b07a7e"
+  }
+}

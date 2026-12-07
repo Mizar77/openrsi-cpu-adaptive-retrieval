@@ -1,3 +1,13 @@
+# Current protocol: Harness-native v3
+
+The native adapter in [`task-v3/`](task-v3/README.md) replaces the original
+stateful interface. See [`integration-v3/REPORT.md`](integration-v3/REPORT.md)
+for actual frozen-calibration injection and native submission-accounting tests.
+All old `task-v2/` code, protocol and results below are historical and preserved.
+No final OpenRSI inclusion or complete agent trajectory is claimed.
+
+---
+
 # CPU-Budgeted Adaptive Lexical Retrieval
 
 OpenRSI initial task proposal supporting source, protocol `budget-v2`.
